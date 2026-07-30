@@ -1,0 +1,69 @@
+team,seed,region,play_in_flag
+Duke,1,East,0
+UConn,2,East,0
+Michigan State,3,East,0
+Kansas,4,East,0
+St. John's,5,East,0
+Louisville,6,East,0
+UCLA,7,East,0
+Ohio State,8,East,0
+TCU,9,East,0
+UCF,10,East,0
+South Florida,11,East,0
+Northern Iowa,12,East,0
+California Baptist,13,East,0
+North Dakota State,14,East,0
+Furman,15,East,0
+Siena,16,East,0
+Michigan,1,Midwest,0
+Iowa State,2,Midwest,0
+Virginia,3,Midwest,0
+Alabama,4,Midwest,0
+Texas Tech,5,Midwest,0
+Tennessee,6,Midwest,0
+Kentucky,7,Midwest,0
+Georgia,8,Midwest,0
+Saint Louis,9,Midwest,0
+Santa Clara,10,Midwest,0
+Miami (OH),11,Midwest,1
+SMU,11,Midwest,1
+Akron,12,Midwest,0
+Hofstra,13,Midwest,0
+Wright State,14,Midwest,0
+Tennessee State,15,Midwest,0
+Howard,16,Midwest,1
+UMBC,16,Midwest,1
+Florida,1,South,0
+Houston,2,South,0
+Illinois,3,South,0
+Nebraska,4,South,0
+Vanderbilt,5,South,0
+North Carolina,6,South,0
+Saint Mary's,7,South,0
+Clemson,8,South,0
+Iowa,9,South,0
+Texas A&M,10,South,0
+VCU,11,South,0
+McNeese,12,South,0
+Troy,13,South,0
+Pennsylvania,14,South,0
+Idaho,15,South,0
+Lehigh,16,South,1
+Prairie View A&M,16,South,1
+Arizona,1,West,0
+Purdue,2,West,0
+Gonzaga,3,West,0
+Arkansas,4,West,0
+Wisconsin,5,West,0
+BYU,6,West,0
+Miami,7,West,0
+Villanova,8,West,0
+Utah State,9,West,0
+Missouri,10,West,0
+NC State,11,West,1
+Texas,11,West,1
+High Point,12,West,0
+Hawai'i,13,West,0
+Kennesaw State,14,West,0
+Queens University,15,West,0
+Long Island University,16,West,0

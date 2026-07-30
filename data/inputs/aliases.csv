@@ -1,0 +1,26 @@
+raw_name,canonical_name
+# Your editable alias map. Entries here OVERRIDE the built-in table in src/names.py.
+# Both columns are normalized (lowercased, punctuation stripped, "St." -> "Saint")
+# before matching, so you can type names naturally.
+#
+# When names.reconcile() warns about an unmatched team, add a row here and call
+# names.clear_cache() (or restart the kernel).
+#
+# A few starters covering sources that disagree in ways string cleanup can't fix:
+UConn,Connecticut
+Ole Miss,Mississippi
+St. Peter's,Saint Peters
+Saint Peter's,Saint Peters
+NC State,North Carolina State
+N.C. State,North Carolina State
+Miami (FL),Miami FL
+Miami (OH),Miami OH
+Texas A&M,Texas AM
+Southern Miss,Southern Mississippi
+Detroit,Detroit Mercy
+Penn,Pennsylvania
+Little Rock,Arkansas Little Rock
+Loyola (IL),Loyola Chicago
+Saint Mary's (CA),Saint Marys
+Mount St. Mary's,Mount Saint Marys
+Fairleigh Dickinson,Fairleigh Dickinson

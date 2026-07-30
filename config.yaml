@@ -1,0 +1,194 @@
+# =====================================================================
+# THE CONTROL PANEL
+# Everything you'd want to tweak lives here. You should never need to edit
+# code in src/ to run an experiment.
+# =====================================================================
+
+# ---- Seasons -------------------------------------------------------
+# CBBD labels a season by the year it ENDS: 2026 == the 2025-26 season.
+# 2020 is excluded (tournament cancelled) and 2021 is excluded (entire
+# tournament played in the Indianapolis bubble, so "home court" is
+# meaningless and the location feature would be poisoned).
+seasons_train: [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024]
+calibration_season: 2024   # used ONLY to fit the probability calibrator
+test_season: 2025          # untouched until final evaluation
+season_predict: 2026       # the bracket we actually predict
+
+# ---- Features ------------------------------------------------------
+features:
+  # >>> THE MIX-AND-MATCH KNOB <<<
+  # Comment lines out / add them back and re-run. Every name here becomes one
+  # differential column (teamA_stat - teamB_stat). Run
+  # `analysis.available_stats()` to print everything you can put in this list.
+  #
+  # THIS LIST IS DELIBERATELY SHORT. Opponent-adjusted efficiency is the model.
+  # Measured on 667 leave-one-season-out tournament games, one row per game,
+  # paired per-game log loss -- every alternative is a statistical tie:
+  #
+  #   rs_adj_off + rs_adj_def (this)   0.5414
+  #   rs_adj_net_rating alone          0.5413   t=-0.38  p=0.71
+  #   greedy's honest 8-stat pick      0.5412   t=-0.57  p=0.57
+  #   the old 7-stat default           0.5418   (5 box-score stats added 0.0005)
+  #
+  # ONE feature matches seven. The five box-score stats this list used to carry
+  # (off_ft_rate, off_blocks, off_three_pt_pct, off_oreb_pct, def_oreb_pct) were
+  # removed because they were worth 0.0005 log loss and their fitted
+  # coefficients said so -- 1.07 and -0.96 for the two ratings against <=0.056
+  # for everything else, with off_blocks at -0.006 and the wrong sign.
+  # They are in the toggle list below if you want to put them back.
+  #
+  # The old list was credited to analysis.greedy_forward_selection(), but that
+  # run had the leaky adj_* in its candidate pool and picked adj_net_rating
+  # first. Re-run with adj_* excluded, greedy picks a DIFFERENT eight stats that
+  # perform identically -- past step 1 it is fitting noise in a 268-game
+  # holdout. Selection is not a lever on this problem.
+  #
+  # rs_adj_* is OUR regular-season-only adjusted efficiency (src/ratings.py),
+  # not CBBD's adj_*. In live March use the two are equivalent, because the
+  # tournament has not been played yet; in a backtest only rs_adj_* is honest.
+  stats:
+    - rs_adj_off_rating
+    - rs_adj_def_rating
+    # --- toggle these to experiment -------------------------------------
+    # The five stats dropped from the default; each measured at ~0.000.
+    # - off_ft_rate
+    # - off_blocks
+    # - off_three_pt_pct
+    # - off_oreb_pct
+    # - def_oreb_pct
+    # - adj_off_rating       # CBBD's whole-season version: LEAKS in backtests
+    # - adj_def_rating       #   (includes the tournament you are predicting)
+    # - adj_net_rating       # ~0.99 with (adj_off - adj_def); redundant
+    # - rs_adj_net_rating    # ~0.99 with (rs_adj_off - rs_adj_def); redundant
+    # - pace
+    # - off_efg_pct          # 0.97 correlated with off_true_shooting
+    # - def_efg_pct          # 0.96 correlated with def_true_shooting
+    # - off_true_shooting
+    # - def_true_shooting
+    # - off_turnover_ratio
+    # - def_turnover_ratio
+    # - def_ft_rate
+    # - def_three_pt_pct
+    # - off_assists
+    # - off_steals
+    # - win_pct
+    # - srs_rating   # CBBD publishes NO SRS for the most recent season, so this
+    #                # is entirely absent for season_predict=2026. Enabling it
+    #                # raises StatCoverageError rather than silently imputing a
+    #                # constant. Safe only if season_predict is an older season.
+
+  include_location: true   # signed ordinal: +1 home / 0 neutral / -1 away (from A's view)
+  mirror: true             # emit each game in BOTH orientations (see README "Antisymmetry")
+
+  # Drops every adjusted-efficiency stat (adj_* AND rs_adj_*), leaving only raw
+  # box-score features. This is a "how much is schedule strength worth" switch,
+  # NOT a leakage switch -- with rs_adj_* as the default there is no leak to
+  # remove.
+  #
+  # HEADS UP: the default list above is ONLY the two rs_adj_* stats, so setting
+  # this to true leaves ZERO features and load_config() raises ConfigError
+  # naming the problem. That is deliberate -- a silent empty feature set would
+  # be far worse. To run the comparison, uncomment the five box-score stats
+  # above first. Measured on held-out tournament games (n=268):
+  #
+  #   rs_adj_off + rs_adj_def   0.458   <- honest, the default
+  #   adj_off + adj_def (CBBD)  0.422   <- inflated; the 0.035 gap IS the leak
+  #   the 5 box-score stats     0.676   <- what this flag leaves you
+  #
+  # So adjusted efficiency is worth 0.218 of log loss legitimately, and only
+  # 0.035 came from peeking at the tournament -- about 86% of it is real.
+  exclude_adjusted: false
+
+# ---- Data handling -------------------------------------------------
+na_strategy: impute        # impute | drop
+min_games: 10              # ignore team-seasons with fewer games than this
+
+# ---- Model ---------------------------------------------------------
+model: logistic            # logistic | gbm
+
+# platt (a 2-parameter logistic map) rather than isotonic (a step function).
+#
+# Under the 2-stat default, ALL calibration arms are a statistical tie on 667
+# held-out tournament games -- top-two-bin gaps 0.014 to 0.029 with every paired
+# bootstrap CI spanning zero, P(better) 0.53-0.65. Even `none` is a tie. That is
+# a change from the old 7-stat set, where tournament_oof won clearly; dropping
+# five near-zero features made the RAW scores better calibrated (uncalibrated
+# top-bin gap 0.032 -> 0.021), so there is less left for any map to fix.
+#
+# platt stays the default on the argument, not the scoreboard: it keeps the 63
+# bracket games on 63 distinct probabilities (isotonic's steps, fit on ~530
+# games, collapsed them to 17 -- nine at exactly 0.510), it leaves prob_clip
+# unbound, and its log loss is marginally better. `none` costs nothing
+# measurable if you prefer raw scores.
+calibration: platt         # isotonic | platt | none
+
+# WHERE the calibration map is fit. This matters more than which map you pick.
+#
+#   tournament_oof   Leave-one-season-out predictions on the TOURNAMENT games
+#                    inside seasons_train. Honest (no prediction comes from a
+#                    model that saw its own season) and drawn from the
+#                    population the bracket actually uses. ~1,000 rows.
+#                    'calibration_season' is unused in this mode.
+#
+#   holdout_season   Fit on one season held out of training. ~99% of those rows
+#                    are regular-season games, where season-aggregate features
+#                    partly encode their own outcome -- so the model looks
+#                    better calibrated than it is on neutral-court tournament
+#                    games. Requires calibration_season NOT be in seasons_train
+#                    (config load fails otherwise).
+calibration_fit: tournament_oof
+
+# Safety net, not a tuning knob. Calibration can saturate -- isotonic will
+# happily return EXACTLY 1.000 for a 1-vs-16 style mismatch, which in a Monte
+# Carlo means the underdog can never win, and real 16-seeds beat 1-seeds about
+# 1.3% of the time. This clips every predicted probability into
+# [prob_clip, 1 - prob_clip]; the clip is symmetric so antisymmetry survives it:
+# (1-c) + c == 1.
+#
+# Under the current defaults (platt + tournament_oof) the clip binds on ZERO of
+# the 63 bracket games, versus 5 under the old isotonic/holdout_season setup.
+# It is now genuinely a guard rather than an active part of 5 predictions.
+prob_clip: 0.01
+n_simulations: 10000
+random_seed: 42
+
+# ---- Pool (Phase 2) ------------------------------------------------
+pool:
+  size: 100                       # number of entrants including you
+  payout: winner_take_all         # winner_take_all | top_n
+  top_n:
+    n: 3
+    split: [0.6, 0.3, 0.1]        # must sum to 1.0
+  scoring:                        # ESPN-style doubling, points PER GAME won
+    R64: 10
+    R32: 20
+    S16: 40
+    E8: 80
+    F4: 160
+    CHAMP: 320
+  upset_bonus:
+    enabled: false
+    factor: 1.0                   # bonus = (winner_seed - loser_seed) * factor
+  n_field_sims: 2000              # paired (field, outcome) draws per candidate
+  n_candidates: 300               # size of the candidate bracket pool
+
+# ---- Ownership (Phase 2) -------------------------------------------
+ownership_source: proxy           # proxy | espn | csv
+
+# How strongly the proxy differentiates teams WITHIN a seed line, using the
+# final regular-season AP poll (points + first-place votes) as a public-attention
+# signal. Seed alone makes all four 1-seeds identical -- in 2026 that put Duke
+# and Florida on the same 15.0% title share against true odds of 24.9% and 7.0%.
+#
+# The poll is used because it is INDEPENDENT of our model: leverage is
+# (true odds - pick share), so deriving pick share from our own odds would make
+# the entire Phase 2 edge an artifact of the transform. For 2026 the poll orders
+# the 1-seeds Duke > Arizona > Michigan > Florida; the model says
+# Duke > Michigan > Arizona > Florida.
+#
+# 0 restores the old seed-only behaviour. The tilt is applied per round, so it
+# compounds: R32 stays flat and near-universal for 1-seeds while champion picks
+# spread out, which is the shape real pools have.
+ownership_tilt: 0.35
+ownership_csv: data/inputs/ownership_2026.csv
+field_csv: data/inputs/field_2026.csv

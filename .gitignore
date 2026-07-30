@@ -1,0 +1,29 @@
+# Secrets
+.env
+
+# Cached API responses and derived data.
+# data/raw/ is gitignored because it is reproducible from the API, but note
+# that re-downloading costs against your 1,000 calls/month budget -- so do NOT
+# delete it casually. Back it up rather than regenerate it.
+data/raw/
+data/processed/
+
+# Keep the sample inputs tracked (field, aliases, proxy ownership)
+!data/inputs/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Test cache
+.pytest_cache/
+**/__pycache__/
+
+# Models
+*.joblib

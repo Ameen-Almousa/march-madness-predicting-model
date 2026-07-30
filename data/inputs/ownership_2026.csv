@@ -1,0 +1,409 @@
+team,round,pick_pct
+Duke,R32,97.0
+Duke,S16,84.18
+Duke,E8,66.038
+Duke,F4,45.302
+Duke,NCG,27.85
+Duke,CHAMP,15.012
+UConn,R32,93.0
+UConn,S16,72.569
+UConn,E8,45.283
+UConn,F4,22.651
+UConn,NCG,10.971
+UConn,CHAMP,5.254
+Michigan State,R32,88.0
+Michigan State,S16,59.99
+Michigan State,E8,30.189
+Michigan State,F4,12.685
+Michigan State,NCG,5.064
+Michigan State,CHAMP,2.252
+Kansas,R32,82.0
+Kansas,S16,48.379
+Kansas,E8,18.868
+Kansas,F4,7.248
+Kansas,NCG,2.532
+Kansas,CHAMP,1.126
+St. John's,R32,68.0
+St. John's,S16,31.93
+St. John's,E8,11.321
+St. John's,F4,3.624
+St. John's,NCG,1.266
+St. John's,CHAMP,0.525
+Louisville,R32,65.0
+Louisville,S16,27.092
+Louisville,E8,8.491
+Louisville,F4,2.718
+Louisville,NCG,0.844
+Louisville,CHAMP,0.3
+UCLA,R32,58.0
+UCLA,S16,19.352
+UCLA,E8,5.66
+UCLA,F4,1.812
+UCLA,NCG,0.506
+UCLA,CHAMP,0.188
+Ohio State,R32,48.0
+Ohio State,S16,9.676
+Ohio State,E8,2.83
+Ohio State,F4,0.906
+Ohio State,NCG,0.253
+Ohio State,CHAMP,0.09
+TCU,R32,52.0
+TCU,S16,8.708
+TCU,E8,2.358
+TCU,F4,0.725
+TCU,NCG,0.211
+TCU,CHAMP,0.075
+UCF,R32,42.0
+UCF,S16,11.611
+UCF,E8,2.83
+UCF,F4,0.725
+UCF,NCG,0.169
+UCF,CHAMP,0.06
+South Florida,R32,35.0
+South Florida,S16,10.643
+South Florida,E8,2.83
+South Florida,F4,0.815
+South Florida,NCG,0.169
+South Florida,CHAMP,0.06
+Northern Iowa,R32,32.0
+Northern Iowa,S16,8.708
+Northern Iowa,E8,1.887
+Northern Iowa,F4,0.453
+Northern Iowa,NCG,0.084
+Northern Iowa,CHAMP,0.03
+California Baptist,R32,18.0
+California Baptist,S16,3.87
+California Baptist,E8,0.755
+California Baptist,F4,0.181
+California Baptist,NCG,0.042
+California Baptist,CHAMP,0.015
+North Dakota State,R32,12.0
+North Dakota State,S16,1.935
+North Dakota State,E8,0.377
+North Dakota State,F4,0.091
+North Dakota State,NCG,0.025
+North Dakota State,CHAMP,0.008
+Furman,R32,7.0
+Furman,S16,0.968
+Furman,E8,0.189
+Furman,F4,0.045
+Furman,NCG,0.008
+Furman,CHAMP,0.004
+Siena,R32,3.0
+Siena,S16,0.387
+Siena,E8,0.094
+Siena,F4,0.018
+Siena,NCG,0.004
+Siena,CHAMP,0.002
+Michigan,R32,97.0
+Michigan,S16,84.18
+Michigan,E8,66.038
+Michigan,F4,45.302
+Michigan,NCG,27.85
+Michigan,CHAMP,15.012
+Iowa State,R32,93.0
+Iowa State,S16,72.569
+Iowa State,E8,45.283
+Iowa State,F4,22.651
+Iowa State,NCG,10.971
+Iowa State,CHAMP,5.254
+Virginia,R32,88.0
+Virginia,S16,59.99
+Virginia,E8,30.189
+Virginia,F4,12.685
+Virginia,NCG,5.064
+Virginia,CHAMP,2.252
+Alabama,R32,82.0
+Alabama,S16,48.379
+Alabama,E8,18.868
+Alabama,F4,7.248
+Alabama,NCG,2.532
+Alabama,CHAMP,1.126
+Texas Tech,R32,68.0
+Texas Tech,S16,31.93
+Texas Tech,E8,11.321
+Texas Tech,F4,3.624
+Texas Tech,NCG,1.266
+Texas Tech,CHAMP,0.525
+Tennessee,R32,65.0
+Tennessee,S16,27.092
+Tennessee,E8,8.491
+Tennessee,F4,2.718
+Tennessee,NCG,0.844
+Tennessee,CHAMP,0.3
+Kentucky,R32,58.0
+Kentucky,S16,19.352
+Kentucky,E8,5.66
+Kentucky,F4,1.812
+Kentucky,NCG,0.506
+Kentucky,CHAMP,0.188
+Georgia,R32,48.0
+Georgia,S16,9.676
+Georgia,E8,2.83
+Georgia,F4,0.906
+Georgia,NCG,0.253
+Georgia,CHAMP,0.09
+Saint Louis,R32,52.0
+Saint Louis,S16,8.708
+Saint Louis,E8,2.358
+Saint Louis,F4,0.725
+Saint Louis,NCG,0.211
+Saint Louis,CHAMP,0.075
+Santa Clara,R32,42.0
+Santa Clara,S16,11.611
+Santa Clara,E8,2.83
+Santa Clara,F4,0.725
+Santa Clara,NCG,0.169
+Santa Clara,CHAMP,0.06
+Miami (OH),R32,17.5
+Miami (OH),S16,5.322
+Miami (OH),E8,1.415
+Miami (OH),F4,0.408
+Miami (OH),NCG,0.084
+Miami (OH),CHAMP,0.03
+SMU,R32,17.5
+SMU,S16,5.322
+SMU,E8,1.415
+SMU,F4,0.408
+SMU,NCG,0.084
+SMU,CHAMP,0.03
+Akron,R32,32.0
+Akron,S16,8.708
+Akron,E8,1.887
+Akron,F4,0.453
+Akron,NCG,0.084
+Akron,CHAMP,0.03
+Hofstra,R32,18.0
+Hofstra,S16,3.87
+Hofstra,E8,0.755
+Hofstra,F4,0.181
+Hofstra,NCG,0.042
+Hofstra,CHAMP,0.015
+Wright State,R32,12.0
+Wright State,S16,1.935
+Wright State,E8,0.377
+Wright State,F4,0.091
+Wright State,NCG,0.025
+Wright State,CHAMP,0.008
+Tennessee State,R32,7.0
+Tennessee State,S16,0.968
+Tennessee State,E8,0.189
+Tennessee State,F4,0.045
+Tennessee State,NCG,0.008
+Tennessee State,CHAMP,0.004
+Howard,R32,1.5
+Howard,S16,0.194
+Howard,E8,0.047
+Howard,F4,0.009
+Howard,NCG,0.002
+Howard,CHAMP,0.001
+UMBC,R32,1.5
+UMBC,S16,0.194
+UMBC,E8,0.047
+UMBC,F4,0.009
+UMBC,NCG,0.002
+UMBC,CHAMP,0.001
+Florida,R32,97.0
+Florida,S16,84.18
+Florida,E8,66.038
+Florida,F4,45.302
+Florida,NCG,27.85
+Florida,CHAMP,15.012
+Houston,R32,93.0
+Houston,S16,72.569
+Houston,E8,45.283
+Houston,F4,22.651
+Houston,NCG,10.971
+Houston,CHAMP,5.254
+Illinois,R32,88.0
+Illinois,S16,59.99
+Illinois,E8,30.189
+Illinois,F4,12.685
+Illinois,NCG,5.064
+Illinois,CHAMP,2.252
+Nebraska,R32,82.0
+Nebraska,S16,48.379
+Nebraska,E8,18.868
+Nebraska,F4,7.248
+Nebraska,NCG,2.532
+Nebraska,CHAMP,1.126
+Vanderbilt,R32,68.0
+Vanderbilt,S16,31.93
+Vanderbilt,E8,11.321
+Vanderbilt,F4,3.624
+Vanderbilt,NCG,1.266
+Vanderbilt,CHAMP,0.525
+North Carolina,R32,65.0
+North Carolina,S16,27.092
+North Carolina,E8,8.491
+North Carolina,F4,2.718
+North Carolina,NCG,0.844
+North Carolina,CHAMP,0.3
+Saint Mary's,R32,58.0
+Saint Mary's,S16,19.352
+Saint Mary's,E8,5.66
+Saint Mary's,F4,1.812
+Saint Mary's,NCG,0.506
+Saint Mary's,CHAMP,0.188
+Clemson,R32,48.0
+Clemson,S16,9.676
+Clemson,E8,2.83
+Clemson,F4,0.906
+Clemson,NCG,0.253
+Clemson,CHAMP,0.09
+Iowa,R32,52.0
+Iowa,S16,8.708
+Iowa,E8,2.358
+Iowa,F4,0.725
+Iowa,NCG,0.211
+Iowa,CHAMP,0.075
+Texas A&M,R32,42.0
+Texas A&M,S16,11.611
+Texas A&M,E8,2.83
+Texas A&M,F4,0.725
+Texas A&M,NCG,0.169
+Texas A&M,CHAMP,0.06
+VCU,R32,35.0
+VCU,S16,10.643
+VCU,E8,2.83
+VCU,F4,0.815
+VCU,NCG,0.169
+VCU,CHAMP,0.06
+McNeese,R32,32.0
+McNeese,S16,8.708
+McNeese,E8,1.887
+McNeese,F4,0.453
+McNeese,NCG,0.084
+McNeese,CHAMP,0.03
+Troy,R32,18.0
+Troy,S16,3.87
+Troy,E8,0.755
+Troy,F4,0.181
+Troy,NCG,0.042
+Troy,CHAMP,0.015
+Pennsylvania,R32,12.0
+Pennsylvania,S16,1.935
+Pennsylvania,E8,0.377
+Pennsylvania,F4,0.091
+Pennsylvania,NCG,0.025
+Pennsylvania,CHAMP,0.008
+Idaho,R32,7.0
+Idaho,S16,0.968
+Idaho,E8,0.189
+Idaho,F4,0.045
+Idaho,NCG,0.008
+Idaho,CHAMP,0.004
+Lehigh,R32,1.5
+Lehigh,S16,0.194
+Lehigh,E8,0.047
+Lehigh,F4,0.009
+Lehigh,NCG,0.002
+Lehigh,CHAMP,0.001
+Prairie View A&M,R32,1.5
+Prairie View A&M,S16,0.194
+Prairie View A&M,E8,0.047
+Prairie View A&M,F4,0.009
+Prairie View A&M,NCG,0.002
+Prairie View A&M,CHAMP,0.001
+Arizona,R32,97.0
+Arizona,S16,84.18
+Arizona,E8,66.038
+Arizona,F4,45.302
+Arizona,NCG,27.85
+Arizona,CHAMP,15.012
+Purdue,R32,93.0
+Purdue,S16,72.569
+Purdue,E8,45.283
+Purdue,F4,22.651
+Purdue,NCG,10.971
+Purdue,CHAMP,5.254
+Gonzaga,R32,88.0
+Gonzaga,S16,59.99
+Gonzaga,E8,30.189
+Gonzaga,F4,12.685
+Gonzaga,NCG,5.064
+Gonzaga,CHAMP,2.252
+Arkansas,R32,82.0
+Arkansas,S16,48.379
+Arkansas,E8,18.868
+Arkansas,F4,7.248
+Arkansas,NCG,2.532
+Arkansas,CHAMP,1.126
+Wisconsin,R32,68.0
+Wisconsin,S16,31.93
+Wisconsin,E8,11.321
+Wisconsin,F4,3.624
+Wisconsin,NCG,1.266
+Wisconsin,CHAMP,0.525
+BYU,R32,65.0
+BYU,S16,27.092
+BYU,E8,8.491
+BYU,F4,2.718
+BYU,NCG,0.844
+BYU,CHAMP,0.3
+Miami,R32,58.0
+Miami,S16,19.352
+Miami,E8,5.66
+Miami,F4,1.812
+Miami,NCG,0.506
+Miami,CHAMP,0.188
+Villanova,R32,48.0
+Villanova,S16,9.676
+Villanova,E8,2.83
+Villanova,F4,0.906
+Villanova,NCG,0.253
+Villanova,CHAMP,0.09
+Utah State,R32,52.0
+Utah State,S16,8.708
+Utah State,E8,2.358
+Utah State,F4,0.725
+Utah State,NCG,0.211
+Utah State,CHAMP,0.075
+Missouri,R32,42.0
+Missouri,S16,11.611
+Missouri,E8,2.83
+Missouri,F4,0.725
+Missouri,NCG,0.169
+Missouri,CHAMP,0.06
+NC State,R32,17.5
+NC State,S16,5.322
+NC State,E8,1.415
+NC State,F4,0.408
+NC State,NCG,0.084
+NC State,CHAMP,0.03
+Texas,R32,17.5
+Texas,S16,5.322
+Texas,E8,1.415
+Texas,F4,0.408
+Texas,NCG,0.084
+Texas,CHAMP,0.03
+High Point,R32,32.0
+High Point,S16,8.708
+High Point,E8,1.887
+High Point,F4,0.453
+High Point,NCG,0.084
+High Point,CHAMP,0.03
+Hawai'i,R32,18.0
+Hawai'i,S16,3.87
+Hawai'i,E8,0.755
+Hawai'i,F4,0.181
+Hawai'i,NCG,0.042
+Hawai'i,CHAMP,0.015
+Kennesaw State,R32,12.0
+Kennesaw State,S16,1.935
+Kennesaw State,E8,0.377
+Kennesaw State,F4,0.091
+Kennesaw State,NCG,0.025
+Kennesaw State,CHAMP,0.008
+Queens University,R32,7.0
+Queens University,S16,0.968
+Queens University,E8,0.189
+Queens University,F4,0.045
+Queens University,NCG,0.008
+Queens University,CHAMP,0.004
+Long Island University,R32,3.0
+Long Island University,S16,0.387
+Long Island University,E8,0.094
+Long Island University,F4,0.018
+Long Island University,NCG,0.004
+Long Island University,CHAMP,0.002
